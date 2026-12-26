@@ -3,12 +3,16 @@ import { Link } from "react-router-dom";
 export default function ProductCard({ product }) {
   return (
     <div className="product-card">
-      <img src={product.image} alt={product.name} className="product-card-image" />
+      <img
+        src={product.image}
+        alt={product.name}
+        className="product-card-image"
+      />
       <div className="product-card-content">
         <p className="product-card-name">{product.name}</p>
-        <h3 className="product-card-price">Rs.{product.price}</h3>
+        <h3 className="product-card-price">$ {product.price}</h3>
         <div className="product-card-actions">
-          <Link className="btn btn-secondary">View Details</Link>
+          <Link className="btn btn-secondary" to={`/products/${product.id}`}>View Details</Link>
           <button className="btn btn-primary">Add to Cart</button>
         </div>
       </div>
